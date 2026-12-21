@@ -8,13 +8,13 @@
     :root {
       --bg: #fdfbf7;
       --surface: #ffffff;
-      --surface-alt: #f5f0e6;
-      --border: #e7dfd0;
+      --surface-alt: #f4efe4;
+      --border: #e5dccb;
       --text: #1f2933;
-      --text-muted: #616e7c;
+      --text-muted: #5f6c7b;
       --primary: #4f7761;
       --primary-hover: #3f604e;
-      --primary-soft: #eaf1ed;
+      --primary-soft: #e8f0ec;
       --accent: #d97706;
       --accent-soft: #fef3c7;
       --indigo: #4f46e5;
@@ -24,15 +24,15 @@
       --success: #059669;
       --success-soft: #ecfdf5;
       --shadow: 0 2px 10px rgba(31, 41, 51, 0.05);
-      --radius: 18px;
-      --radius-sm: 12px;
+      --radius: 16px;
+      --radius-sm: 11px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     html.night {
       --bg: #0c1016;
       --surface: #141b24;
-      --surface-alt: #1d2633;
+      --surface-alt: #1c2532;
       --border: #2a3647;
       --text: #e6edf3;
       --text-muted: #8b9bb0;
@@ -50,25 +50,45 @@
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
-    * {
+    /* 1. Strict horizontal overflow lock & box-sizing everywhere */
+    *, *::before, *::after {
       box-sizing: border-box;
+      min-width: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       font-family: var(--font);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      transition: background 0.25s ease, color 0.25s ease;
+      line-height: 1.4;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    body {
       padding-bottom: 84px;
     }
 
+    /* 3. Tight, centered container */
     .container {
+      width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: 16px 14px 24px;
+      padding: 12px 14px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Crisp guaranteed-visible inline SVG rules */
+    .ln-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+      color: currentColor;
     }
 
     /* Header */
@@ -76,23 +96,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex: 1 1 auto;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -102,11 +124,12 @@
 
     .brand-text {
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -116,7 +139,7 @@
 
     .brand-sub {
       margin: 0;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -126,44 +149,46 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .pill-btn {
-      min-height: 40px;
-      padding: 0 12px;
-      border-radius: 14px;
+      min-height: 36px;
+      padding: 0 9px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: var(--shadow);
-      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
     .pill-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #94a3b8;
-      display: inline-block;
+      flex-shrink: 0;
     }
     .dot.connected { background: var(--success); }
-    .dot.syncing { background: var(--accent); animation: pulse 1s infinite; }
+    .dot.syncing { background: var(--accent); animation: lnPulse 1s infinite; }
     .dot.error { background: var(--danger); }
 
-    @keyframes pulse {
+    @keyframes lnPulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
@@ -171,81 +196,90 @@
     /* Toast */
     .toast {
       position: fixed;
-      top: 14px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 100;
+      z-index: 200;
       background: var(--primary);
-      color: #fff;
-      padding: 10px 18px;
+      color: #ffffff;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       display: none;
-      max-width: 90vw;
-      text-align: center;
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show { display: block; }
     .toast.error { background: var(--danger); }
 
-    /* Cards & Layout */
+    /* Cards & KPIs */
     .card {
+      width: 100%;
+      max-width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
 
     .card-title {
-      margin: 0 0 12px;
-      font-size: 1rem;
+      margin: 0 0 10px;
+      font-size: 0.96rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .kpi-grid-4 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .kpi-grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     @media (min-width: 560px) {
-      .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .kpi-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 10px 8px;
       text-align: center;
       box-shadow: var(--shadow);
     }
 
     .kpi-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .kpi-value {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 700;
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
@@ -255,21 +289,27 @@
     /* Form Controls */
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .form-grid-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .form-grid, .form-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .full { grid-column: 1 / -1; }
 
     label.field-label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -285,14 +325,15 @@
     select,
     textarea {
       width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
+      max-width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
@@ -301,29 +342,29 @@
     }
 
     .btn {
-      min-height: 46px;
-      padding: 0 16px;
-      border-radius: 14px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 13px;
       border: 1px solid transparent;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      gap: 6px;
+      white-space: nowrap;
+      max-width: 100%;
     }
 
     .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       width: 100%;
     }
-
     .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-secondary {
@@ -335,29 +376,29 @@
     .btn-danger {
       background: var(--danger-soft);
       color: var(--danger);
-      border-color: transparent;
     }
 
     .btn-sm {
       min-height: 36px;
-      padding: 0 12px;
-      font-size: 0.8rem;
+      padding: 0 10px;
+      font-size: 0.78rem;
       border-radius: 10px;
+      width: 100%;
     }
 
     .btn-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
     .btn-row-3 {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
     }
     @media (min-width: 520px) {
-      .btn-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+      .btn-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .choice-group {
@@ -369,90 +410,96 @@
 
     .choice-btn {
       flex: 1 1 auto;
-      min-height: 40px;
-      padding: 0 10px;
-      border-radius: 12px;
+      min-height: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .choice-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
     }
 
-    /* List Items */
+    /* Entry list */
     .entry-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
     }
 
     .entry-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 11px 12px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: var(--shadow);
+      width: 100%;
     }
 
-    .entry-main { min-width: 0; flex: 1; }
+    .entry-main { flex: 1 1 auto; min-width: 0; }
 
     .entry-badges {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
+      gap: 5px;
+      margin-bottom: 3px;
     }
 
     .badge {
-      display: inline-block;
-      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background: var(--primary-soft);
       color: var(--primary);
+      white-space: nowrap;
     }
-
     .badge.amber { background: var(--accent-soft); color: var(--accent); }
     .badge.indigo { background: var(--indigo-soft); color: var(--indigo); }
     .badge.success { background: var(--success-soft); color: var(--success); }
     .badge.danger { background: var(--danger-soft); color: var(--danger); }
 
     .entry-time {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .entry-detail {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 500;
-      margin-top: 2px;
+      overflow-wrap: anywhere;
     }
 
     .entry-note {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 2px;
+      overflow-wrap: anywhere;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -463,76 +510,84 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
     .icon-btn:hover { color: var(--danger); border-color: var(--danger); }
 
-    /* Table */
+    /* Compact Table inside padded wrapper */
     .table-wrap {
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-variant-numeric: tabular-nums;
     }
 
     th, td {
-      padding: 9px 8px;
+      padding: 7px 6px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     th {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--text-muted);
       background: var(--surface-alt);
     }
 
     /* Tabs */
-    .tab-panel { display: none; }
+    .tab-panel { display: none; width: 100%; }
     .tab-panel.active { display: block; }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation: 5 equal-width tabs, zero wrap overflow */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 50;
+      width: 100%;
+      z-index: 100;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
       max-width: 720px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 3px;
     }
 
     .nav-btn {
       min-height: 52px;
+      padding: 4px 2px;
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-btn.active {
@@ -543,26 +598,26 @@
     .error-box {
       background: var(--danger-soft);
       color: var(--danger);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      margin: 10px 0;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      margin: 8px 0;
       display: none;
+      overflow-wrap: anywhere;
     }
     .error-box.show { display: block; }
 
     .hidden { display: none !important; }
-
-    .muted { color: var(--text-muted); font-size: 0.78rem; }
+    .muted { color: var(--text-muted); font-size: 0.75rem; }
 
     .empty-state {
       text-align: center;
-      padding: 24px 12px;
+      padding: 20px 12px;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
     }
   </style>
 </head>
@@ -570,19 +625,13 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div class="container">
-    <!-- Header -->
+    <!-- Top Header -->
     <header class="header">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3c-4.5 0-8 3.2-8 7.5 0 5.5 8 10.5 8 10.5s8-5 8-10.5C20 6.2 16.5 3 12 3z"/>
-            <path d="M9.5 10.5h.01M14.5 10.5h.01"/>
-            <path d="M9.5 13.8c.7.8 1.6 1.2 2.5 1.2s1.8-.4 2.5-1.2"/>
-          </svg>
-        </div>
+        <div class="brand-icon" id="brandIconSlot" aria-hidden="true"></div>
         <div class="brand-text">
           <h1 class="brand-title" id="headerBabyName">LittleNest</h1>
-          <p class="brand-sub" id="headerSubtitle">Infant feeding, diaper, sleep &amp; growth log</p>
+          <p class="brand-sub" id="headerSubtitle">Infant care tracker</p>
         </div>
       </div>
 
@@ -590,33 +639,28 @@
         <button type="button" class="pill-btn" data-action="header-sync" title="Sync with Google Sheet">
           <span class="dot" id="headerSyncDot"></span>
           <span id="headerSyncText">Local</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-            <polyline points="21 3 21 9 15 9"/>
-          </svg>
+          <span id="refreshIconSlot" aria-hidden="true"></span>
         </button>
-        <button type="button" class="pill-btn" data-action="toggle-night" id="nightToggleBtn" aria-label="Toggle night mode">
-          <svg id="nightIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
+        <button type="button" class="pill-btn" data-action="toggle-night" id="nightToggleBtn" aria-label="Toggle theme">
+          <span id="themeIconSlot" aria-hidden="true"></span>
           <span id="nightLabel">Night</span>
         </button>
       </div>
     </header>
 
-    <!-- TAB 1: TODAY (DAILY LOG) -->
+    <!-- TAB 1: DAILY LOG -->
     <main id="panel-today" class="tab-panel active">
-      <div class="kpi-grid-4" id="todayKpis">
-        <div class="kpi"><div class="kpi-label">Total Feeds</div><div class="kpi-value" id="kpiFeeds">0</div></div>
+      <div class="kpi-grid-4">
+        <div class="kpi"><div class="kpi-label">Feeds</div><div class="kpi-value" id="kpiFeeds">0</div></div>
         <div class="kpi"><div class="kpi-label">Volume (ml)</div><div class="kpi-value" id="kpiVolume">0</div></div>
-        <div class="kpi"><div class="kpi-label">Wet Diapers</div><div class="kpi-value" id="kpiWet">0</div></div>
-        <div class="kpi"><div class="kpi-label">Poop Diapers</div><div class="kpi-value" id="kpiPoop">0</div></div>
+        <div class="kpi"><div class="kpi-label">Wet</div><div class="kpi-value" id="kpiWet">0</div></div>
+        <div class="kpi"><div class="kpi-label">Poop</div><div class="kpi-value" id="kpiPoop">0</div></div>
       </div>
 
       <section class="card">
         <h2 class="card-title">
-          <span>Quick Daily Log</span>
-          <span class="muted" id="logDurationPreview">Duration: 0 mins</span>
+          <span>Daily Log</span>
+          <span class="muted" id="logDurationPreview">0 mins</span>
         </h2>
 
         <label class="field-label">Activity Type</label>
@@ -630,7 +674,7 @@
           <button type="button" class="choice-btn" data-action="set-activity" data-value="Other">Other</button>
         </div>
 
-        <div class="form-grid-3" style="margin-bottom:10px;">
+        <div class="form-grid-3" style="margin-bottom:8px;">
           <div>
             <label class="field-label" for="logDate">Date</label>
             <input type="date" id="logDate" />
@@ -645,7 +689,7 @@
           </div>
         </div>
 
-        <div id="feedSection" class="form-grid" style="margin-bottom:10px;">
+        <div id="feedSection" class="form-grid" style="margin-bottom:8px;">
           <div>
             <label class="field-label" for="feedType">Feed Type</label>
             <select id="feedType">
@@ -679,7 +723,7 @@
           </div>
         </div>
 
-        <div id="diaperSection" class="form-grid" style="margin-bottom:10px;">
+        <div id="diaperSection" class="form-grid" style="margin-bottom:8px;">
           <div class="full">
             <label class="field-label">Diaper Type</label>
             <div class="choice-group" id="diaperGroup" style="margin-bottom:0;">
@@ -695,7 +739,7 @@
           </div>
         </div>
 
-        <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-grid" style="margin-bottom:10px;">
           <div>
             <label class="field-label" for="medsTemp">Meds / Vit D / Temp</label>
             <input type="text" id="medsTemp" placeholder="e.g. Vit D 400IU, 36.8°C" />
@@ -709,19 +753,55 @@
         <button type="button" class="btn btn-primary" data-action="save-log">Save Entry</button>
       </section>
 
-      <div class="card-title" style="padding:0 4px;">
-        <span>Chronological Log</span>
-        <select id="logFilterDate" style="width:auto; min-height:36px; padding:4px 10px; font-size:0.8rem;">
+      <div class="card-title" style="padding:0 2px;">
+        <span>Recent Entries</span>
+        <select id="logFilterDate" style="width:auto; max-width:160px; min-height:34px; padding:4px 8px; font-size:0.78rem;">
           <option value="ALL">All Dates</option>
         </select>
       </div>
       <div class="entry-list" id="logList"></div>
     </main>
 
-    <!-- TAB 2: SLEEP -->
+    <!-- TAB 2: SUMMARY -->
+    <main id="panel-summary" class="tab-panel">
+      <section class="card">
+        <div class="card-title">
+          <span>Feeds vs. Diapers</span>
+          <span class="muted">
+            <span style="color:var(--primary);font-weight:700;">■ Feeds</span> &nbsp;
+            <span style="color:var(--accent);font-weight:700;">■ Diapers</span>
+          </span>
+        </div>
+        <div id="feedsDiapersChartWrap"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">14-Day Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Feeds</th>
+                <th>Breast</th>
+                <th>Form</th>
+                <th>ml</th>
+                <th>Min</th>
+                <th>Wet</th>
+                <th>Poop</th>
+                <th>Diap</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: SLEEP -->
     <main id="panel-sleep" class="tab-panel">
       <div class="kpi-grid-3">
-        <div class="kpi"><div class="kpi-label">Total Sleep</div><div class="kpi-value" id="kpiSleepTotal">0h</div></div>
+        <div class="kpi"><div class="kpi-label">Total</div><div class="kpi-value" id="kpiSleepTotal">0h</div></div>
         <div class="kpi"><div class="kpi-label">Avg Nap</div><div class="kpi-value" id="kpiAvgNap">0m</div></div>
         <div class="kpi"><div class="kpi-label">Avg Night</div><div class="kpi-value" id="kpiAvgNight">0m</div></div>
       </div>
@@ -753,7 +833,7 @@
             <input type="time" id="sleepEnd" />
           </div>
           <div>
-            <label class="field-label" for="sleepLocation">Location / Surface</label>
+            <label class="field-label" for="sleepLocation">Location</label>
             <select id="sleepLocation">
               <option value="Crib">Crib</option>
               <option value="Bassinet">Bassinet</option>
@@ -764,16 +844,16 @@
             </select>
           </div>
           <div>
-            <label class="field-label" for="sleepAid">Settling / Sleep Aid</label>
-            <input type="text" id="sleepAid" placeholder="e.g. Swaddle, White noise" />
+            <label class="field-label" for="sleepAid">Settling / Aid</label>
+            <input type="text" id="sleepAid" placeholder="Swaddle, White noise" />
           </div>
           <div>
-            <label class="field-label" for="sleepMood">Wake-Up Mood</label>
-            <input type="text" id="sleepMood" placeholder="e.g. Calm, Hungry" />
+            <label class="field-label" for="sleepMood">Wake Mood</label>
+            <input type="text" id="sleepMood" placeholder="Calm, Hungry" />
           </div>
           <div>
             <label class="field-label" for="sleepNotes">Notes</label>
-            <input type="text" id="sleepNotes" placeholder="Optional notes" />
+            <input type="text" id="sleepNotes" placeholder="Optional" />
           </div>
         </div>
 
@@ -783,7 +863,7 @@
       <div class="entry-list" id="sleepList"></div>
     </main>
 
-    <!-- TAB 3: GROWTH -->
+    <!-- TAB 4: GROWTH -->
     <main id="panel-growth" class="tab-panel">
       <section class="card">
         <h2 class="card-title">Weight Trend (kg)</h2>
@@ -791,14 +871,14 @@
       </section>
 
       <section class="card">
-        <h2 class="card-title">Add Growth Measurement</h2>
+        <h2 class="card-title">Add Measurement</h2>
         <div class="form-grid" style="margin-bottom:10px;">
           <div>
             <label class="field-label" for="growthDate">Date</label>
             <input type="date" id="growthDate" />
           </div>
           <div>
-            <label class="field-label" for="growthAge">Age (Weeks / Months)</label>
+            <label class="field-label" for="growthAge">Age</label>
             <input type="text" id="growthAge" placeholder="e.g. 2 weeks" />
           </div>
           <div>
@@ -806,15 +886,15 @@
             <input type="number" id="growthWeight" step="0.01" placeholder="e.g. 3.55" />
           </div>
           <div>
-            <label class="field-label" for="growthHeight">Height / Length (cm)</label>
+            <label class="field-label" for="growthHeight">Height (cm)</label>
             <input type="number" id="growthHeight" step="0.1" placeholder="e.g. 51.5" />
           </div>
           <div>
-            <label class="field-label" for="growthHead">Head Circum. (cm)</label>
+            <label class="field-label" for="growthHead">Head Circ. (cm)</label>
             <input type="number" id="growthHead" step="0.1" placeholder="e.g. 35.2" />
           </div>
           <div>
-            <label class="field-label" for="growthLocation">Measured By / Location</label>
+            <label class="field-label" for="growthLocation">Location</label>
             <select id="growthLocation">
               <option value="Home">Home</option>
               <option value="Pediatrician Clinic">Pediatrician Clinic</option>
@@ -832,47 +912,11 @@
       <div class="entry-list" id="growthList"></div>
     </main>
 
-    <!-- TAB 4: SUMMARY -->
-    <main id="panel-summary" class="tab-panel">
-      <section class="card">
-        <div class="card-title">
-          <span>Feeds vs. Diaper Changes</span>
-          <span class="muted">
-            <span style="color:var(--primary);font-weight:700;">■ Feeds</span> &nbsp;
-            <span style="color:var(--accent);font-weight:700;">■ Diapers</span>
-          </span>
-        </div>
-        <div id="feedsDiapersChartWrap"></div>
-      </section>
-
-      <section class="card">
-        <h2 class="card-title">14-Day Automated Summary</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Feeds</th>
-                <th>Breast</th>
-                <th>Form/Exp</th>
-                <th>Vol (ml)</th>
-                <th>Time (m)</th>
-                <th>Wet</th>
-                <th>Poop</th>
-                <th>Diapers</th>
-              </tr>
-            </thead>
-            <tbody id="summaryTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-
     <!-- TAB 5: BABY & SYNC -->
     <main id="panel-baby" class="tab-panel">
       <section class="card">
         <h2 class="card-title">Baby Information</h2>
-        <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-grid" style="margin-bottom:10px;">
           <div>
             <label class="field-label" for="infoName">Baby Name</label>
             <input type="text" id="infoName" placeholder="Baby's name" />
@@ -902,14 +946,14 @@
           <span>Google Sheets Two-Way Sync</span>
           <span class="badge" id="syncBadge">Local Only</span>
         </h2>
-        <p class="muted" style="margin:0 0 10px;">Paste your deployed Google Apps Script Web App URL (ending in <code>/exec</code>).</p>
+        <p class="muted" style="margin:0 0 8px;">Paste your deployed Google Apps Script Web App URL (<code>/exec</code>).</p>
 
         <label class="field-label" for="sheetUrlInput">Web App URL</label>
-        <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:10px; font-family: monospace; font-size:0.82rem;" />
+        <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:8px; font-family: monospace; font-size:0.78rem;" />
 
         <div id="syncErrorBox" class="error-box"></div>
 
-        <div class="btn-row-3" style="margin-bottom:10px;">
+        <div class="btn-row-3" style="margin-bottom:8px;">
           <button type="button" class="btn btn-primary btn-sm" data-action="save-sync">Save &amp; Sync Now</button>
           <button type="button" class="btn btn-secondary btn-sm" data-action="pull-sheet">Pull from Sheet</button>
           <button type="button" class="btn btn-danger btn-sm" data-action="disconnect-sheet">Disconnect</button>
@@ -920,7 +964,7 @@
 
       <section class="card">
         <h2 class="card-title">Backup &amp; Restore</h2>
-        <p class="muted" style="margin:0 0 10px;">Export a JSON backup anytime or import it on another phone so local data is never lost.</p>
+        <p class="muted" style="margin:0 0 8px;">Export or import a JSON backup so local records stay safe.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button>
           <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
@@ -932,27 +976,27 @@
     </main>
   </div>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Main navigation">
+  <!-- Bottom Tab Bar (5 equal-width tabs) -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-action="switch-tab" data-tab="today">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Today</span>
+        <span class="nav-icon-slot" data-icon="calendar"></span>
+        <span>Daily Log</span>
+      </button>
+      <button type="button" class="nav-btn" data-action="switch-tab" data-tab="summary">
+        <span class="nav-icon-slot" data-icon="chart"></span>
+        <span>Summary</span>
       </button>
       <button type="button" class="nav-btn" data-action="switch-tab" data-tab="sleep">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="nav-icon-slot" data-icon="moon"></span>
         <span>Sleep</span>
       </button>
       <button type="button" class="nav-btn" data-action="switch-tab" data-tab="growth">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <span class="nav-icon-slot" data-icon="trend"></span>
         <span>Growth</span>
       </button>
-      <button type="button" class="nav-btn" data-action="switch-tab" data-tab="summary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span>Summary</span>
-      </button>
       <button type="button" class="nav-btn" data-action="switch-tab" data-tab="baby">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M9.5 14.5c.8.8 1.6 1.2 2.5 1.2s1.7-.4 2.5-1.2"/></svg>
+        <span class="nav-icon-slot" data-icon="baby"></span>
         <span>Baby</span>
       </button>
     </div>
@@ -962,11 +1006,116 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'littlenest_standalone_v1';
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var STORAGE_KEY = 'littlenest_standalone_v2';
       var formActivity = 'Feed';
       var formSide = 'Left';
       var formDiaper = 'Wet';
       var toastTimer = null;
+
+      /* 2. Verified SVG renderer (never 0x0, never escaped, with fallback) */
+      var ICON_PATHS = {
+        baby: [
+          ['circle', { cx: '12', cy: '12', r: '9' }],
+          ['line', { x1: '9', y1: '10', x2: '9.01', y2: '10' }],
+          ['line', { x1: '15', y1: '10', x2: '15.01', y2: '10' }],
+          ['path', { d: 'M9.5 14.5c.8.8 1.6 1.2 2.5 1.2s1.7-.4 2.5-1.2' }]
+        ],
+        calendar: [
+          ['rect', { x: '3', y: '4', width: '18', height: '18', rx: '2' }],
+          ['line', { x1: '16', y1: '2', x2: '16', y2: '6' }],
+          ['line', { x1: '8', y1: '2', x2: '8', y2: '6' }],
+          ['line', { x1: '3', y1: '10', x2: '21', y2: '10' }]
+        ],
+        chart: [
+          ['line', { x1: '18', y1: '20', x2: '18', y2: '10' }],
+          ['line', { x1: '12', y1: '20', x2: '12', y2: '4' }],
+          ['line', { x1: '6', y1: '20', x2: '6', y2: '14' }]
+        ],
+        moon: [
+          ['path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' }]
+        ],
+        sun: [
+          ['circle', { cx: '12', cy: '12', r: '5' }],
+          ['line', { x1: '12', y1: '1', x2: '12', y2: '3' }],
+          ['line', { x1: '12', y1: '21', x2: '12', y2: '23' }],
+          ['line', { x1: '4.22', y1: '4.22', x2: '5.64', y2: '5.64' }],
+          ['line', { x1: '18.36', y1: '18.36', x2: '19.78', y2: '19.78' }],
+          ['line', { x1: '1', y1: '12', x2: '3', y2: '12' }],
+          ['line', { x1: '21', y1: '12', x2: '23', y2: '12' }],
+          ['line', { x1: '4.22', y1: '19.78', x2: '5.64', y2: '18.36' }],
+          ['line', { x1: '18.36', y1: '5.64', x2: '19.78', y2: '4.22' }]
+        ],
+        trend: [
+          ['polyline', { points: '23 6 13.5 15.5 8.5 10.5 1 18' }],
+          ['polyline', { points: '17 6 23 6 23 12' }]
+        ],
+        refresh: [
+          ['path', { d: 'M21 12a9 9 0 1 1-2.64-6.36' }],
+          ['polyline', { points: '21 3 21 9 15 9' }]
+        ],
+        trash: [
+          ['polyline', { points: '3 6 5 6 21 6' }],
+          ['path', { d: 'M19 6l-1 14H6L5 6' }],
+          ['path', { d: 'M10 11v6M14 11v6' }]
+        ]
+      };
+
+      function createSvgIcon(name, size) {
+        var px = size || 18;
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('width', String(px));
+        svg.setAttribute('height', String(px));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('class', 'ln-icon');
+        svg.style.width = px + 'px';
+        svg.style.height = px + 'px';
+        svg.style.flexShrink = '0';
+
+        var shapes = ICON_PATHS[name] || ICON_PATHS.baby;
+        shapes.forEach(function (item) {
+          var node = document.createElementNS(SVG_NS, item[0]);
+          var attrs = item[1];
+          Object.keys(attrs).forEach(function (k) {
+            node.setAttribute(k, attrs[k]);
+          });
+          svg.appendChild(node);
+        });
+        return svg;
+      }
+
+      function mountIcon(slotId, name, size) {
+        var slot = el(slotId);
+        if (!slot) return;
+        slot.textContent = '';
+        var svg = createSvgIcon(name, size);
+        slot.appendChild(svg);
+        // Verified fallback if SVG bbox collapses
+        var rect = svg.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) {
+          var fb = document.createElement('span');
+          fb.textContent = '•';
+          fb.style.fontWeight = '700';
+          slot.appendChild(fb);
+        }
+      }
+
+      function mountNavIcons() {
+        var slots = document.querySelectorAll('.nav-icon-slot');
+        for (var i = 0; i < slots.length; i++) {
+          var name = slots[i].getAttribute('data-icon') || 'baby';
+          slots[i].textContent = '';
+          slots[i].appendChild(createSvgIcon(name, 20));
+        }
+        mountIcon('brandIconSlot', 'baby', 22);
+        mountIcon('refreshIconSlot', 'refresh', 14);
+        mountIcon('themeIconSlot', state.nightMode ? 'sun' : 'moon', 14);
+      }
 
       function todayStr() {
         var d = new Date();
@@ -983,86 +1132,19 @@
         return {
           nightMode: false,
           activeTab: 'today',
-          babyInfo: {
-            name: 'Baby',
-            dob: '2026-12-15',
-            birthWeight: '3.20 kg',
-            currentWeight: '3.38 kg',
-            pediatrician: ''
-          },
+          babyInfo: { name: 'Baby', dob: '2026-12-15', birthWeight: '3.20 kg', currentWeight: '3.38 kg', pediatrician: '' },
           logs: [
-            {
-              id: 'log-sample-1',
-              date: t,
-              activityType: 'Feed',
-              startTime: '06:30',
-              endTime: '06:55',
-              feedType: 'Breastfed',
-              side: 'Left',
-              volumeMl: '',
-              diaperType: 'Dry',
-              poopColor: '',
-              burpStatus: 'Burped - No Spit-Up',
-              medsTemp: 'Vitamin D 400IU',
-              notes: 'Mom — calm morning feed'
-            },
-            {
-              id: 'log-sample-2',
-              date: t,
-              activityType: 'Diaper Change',
-              startTime: '07:05',
-              endTime: '07:10',
-              feedType: 'Breastfed',
-              side: 'N/A',
-              volumeMl: '',
-              diaperType: 'Both',
-              poopColor: 'Mustard yellow, seedy',
-              burpStatus: 'N/A',
-              medsTemp: '',
-              notes: 'Mom'
-            }
+            { id: 'log-1', date: t, activityType: 'Feed', startTime: '06:30', endTime: '06:55', feedType: 'Breastfed', side: 'Left', volumeMl: '', diaperType: 'Dry', poopColor: '', burpStatus: 'Burped - No Spit-Up', medsTemp: 'Vit D 400IU', notes: 'Mom' },
+            { id: 'log-2', date: t, activityType: 'Diaper Change', startTime: '07:05', endTime: '07:10', feedType: 'Breastfed', side: 'N/A', volumeMl: '', diaperType: 'Both', poopColor: 'Mustard yellow', burpStatus: 'N/A', medsTemp: '', notes: 'Mom' }
           ],
           sleeps: [
-            {
-              id: 'sleep-sample-1',
-              date: t,
-              type: 'Nap',
-              startTime: '07:30',
-              endTime: '09:30',
-              location: 'Bassinet',
-              aid: 'Swaddle, White noise',
-              mood: 'Calm',
-              notes: 'Settled easily'
-            }
+            { id: 'sleep-1', date: t, type: 'Nap', startTime: '07:30', endTime: '09:30', location: 'Bassinet', aid: 'Swaddle', mood: 'Calm', notes: '' }
           ],
           growths: [
-            {
-              id: 'growth-sample-1',
-              date: '2026-12-15',
-              age: 'Birth',
-              weightKg: 3.20,
-              heightCm: 50.0,
-              headCm: 34.5,
-              location: 'Hospital',
-              notes: 'Birth measurement'
-            },
-            {
-              id: 'growth-sample-2',
-              date: '2026-12-21',
-              age: '6 days',
-              weightKg: 3.38,
-              heightCm: 50.8,
-              headCm: 35.0,
-              location: 'Home',
-              notes: 'Morning scale check'
-            }
+            { id: 'growth-1', date: '2026-12-15', age: 'Birth', weightKg: 3.20, heightCm: 50.0, headCm: 34.5, location: 'Hospital', notes: 'Birth' },
+            { id: 'growth-2', date: '2026-12-21', age: '6 days', weightKg: 3.38, heightCm: 50.8, headCm: 35.0, location: 'Home', notes: 'Morning' }
           ],
-          sync: {
-            url: '',
-            status: 'local',
-            lastSynced: null,
-            lastError: ''
-          }
+          sync: { url: '', status: 'local', lastSynced: null, lastError: '' }
         };
       }
 
@@ -1081,7 +1163,7 @@
             growths: Array.isArray(parsed.growths) ? parsed.growths : base.growths,
             sync: Object.assign({}, base.sync, parsed.sync || {})
           };
-        } catch (err) {
+        } catch (e) {
           return defaultState();
         }
       }
@@ -1089,24 +1171,15 @@
       var state = loadState();
 
       function saveState() {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          // Ignore storage quota or private-mode restrictions safely
-        }
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      function el(id) {
-        return document.getElementById(id);
-      }
+      function el(id) { return document.getElementById(id); }
 
       function esc(str) {
         return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       function showToast(msg, isError) {
@@ -1115,15 +1188,12 @@
         t.textContent = msg;
         t.className = 'toast show' + (isError ? ' error' : '');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          t.classList.remove('show');
-        }, 2800);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
       }
 
-      function calcDurationMins(startStr, endStr) {
-        if (!startStr || !endStr) return 0;
-        var sp = startStr.split(':');
-        var ep = endStr.split(':');
+      function calcDurationMins(sStr, eStr) {
+        if (!sStr || !eStr) return 0;
+        var sp = sStr.split(':'), ep = eStr.split(':');
         if (sp.length < 2 || ep.length < 2) return 0;
         var s = parseInt(sp[0], 10) * 60 + parseInt(sp[1], 10);
         var e = parseInt(ep[0], 10) * 60 + parseInt(ep[1], 10);
@@ -1159,8 +1229,8 @@
 
       function applyNightMode() {
         document.documentElement.classList.toggle('night', Boolean(state.nightMode));
-        var lbl = el('nightLabel');
-        if (lbl) lbl.textContent = state.nightMode ? 'Day' : 'Night';
+        el('nightLabel').textContent = state.nightMode ? 'Day' : 'Night';
+        mountIcon('themeIconSlot', state.nightMode ? 'sun' : 'moon', 14);
       }
 
       function switchTab(tabName) {
@@ -1175,36 +1245,40 @@
           btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tabName);
         }
         if (tabName === 'today') renderToday();
+        if (tabName === 'summary') renderSummary();
         if (tabName === 'sleep') renderSleep();
         if (tabName === 'growth') renderGrowth();
-        if (tabName === 'summary') renderSummary();
         if (tabName === 'baby') renderBabyInfo();
       }
 
       function syncChoiceButtons() {
-        var acts = document.querySelectorAll('#activityGroup .choice-btn');
-        for (var i = 0; i < acts.length; i++) {
-          acts[i].classList.toggle('active', acts[i].getAttribute('data-value') === formActivity);
-        }
-        var sides = document.querySelectorAll('#sideGroup .choice-btn');
-        for (var j = 0; j < sides.length; j++) {
-          sides[j].classList.toggle('active', sides[j].getAttribute('data-value') === formSide);
-        }
-        var diapers = document.querySelectorAll('#diaperGroup .choice-btn');
-        for (var k = 0; k < diapers.length; k++) {
-          diapers[k].classList.toggle('active', diapers[k].getAttribute('data-value') === formDiaper);
-        }
-        var showFeed = formActivity === 'Feed' || formActivity === 'Both';
-        var showDiaper = formActivity === 'Diaper Change' || formActivity === 'Both';
-        el('feedSection').classList.toggle('hidden', !showFeed);
-        el('diaperSection').classList.toggle('hidden', !showDiaper);
+        ['#activityGroup', '#sideGroup', '#diaperGroup'].forEach(function (sel) {
+          var activeVal = sel === '#activityGroup' ? formActivity : (sel === '#sideGroup' ? formSide : formDiaper);
+          var btns = document.querySelectorAll(sel + ' .choice-btn');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle('active', btns[i].getAttribute('data-value') === activeVal);
+          }
+        });
+        el('feedSection').classList.toggle('hidden', !(formActivity === 'Feed' || formActivity === 'Both'));
+        el('diaperSection').classList.toggle('hidden', !(formActivity === 'Diaper Change' || formActivity === 'Both'));
       }
 
       function updateDurationPreviews() {
         var ld = calcDurationMins(el('logStart').value, el('logEnd').value);
-        el('logDurationPreview').textContent = 'Duration: ' + ld + ' mins';
+        el('logDurationPreview').textContent = ld + ' mins';
         var sd = calcDurationMins(el('sleepStart').value, el('sleepEnd').value);
         el('sleepDurationPreview').textContent = sd + ' mins (' + (sd / 60).toFixed(1) + 'h)';
+      }
+
+      function makeDeleteBtn(action, id) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'icon-btn';
+        btn.setAttribute('data-action', action);
+        btn.setAttribute('data-id', id);
+        btn.setAttribute('aria-label', 'Delete');
+        btn.appendChild(createSvgIcon('trash', 15));
+        return btn;
       }
 
       function renderToday() {
@@ -1231,20 +1305,19 @@
         filterSel.innerHTML = optsHtml;
         if (prevVal === 'ALL' || dateSet[prevVal]) filterSel.value = prevVal;
 
-        var selected = filterSel.value;
         var items = state.logs.filter(function (l) {
-          return selected === 'ALL' || l.date === selected;
+          return filterSel.value === 'ALL' || l.date === filterSel.value;
         }).sort(function (a, b) {
           return String(b.date + ' ' + b.startTime).localeCompare(String(a.date + ' ' + a.startTime));
         });
 
         var list = el('logList');
+        list.textContent = '';
         if (!items.length) {
-          list.innerHTML = '<div class="empty-state">No entries yet. Use the form above to log your first activity.</div>';
+          list.innerHTML = '<div class="empty-state">No entries yet.</div>';
           return;
         }
 
-        var html = '';
         items.forEach(function (l) {
           var dur = calcDurationMins(l.startTime, l.endTime);
           var parts = [];
@@ -1259,20 +1332,20 @@
           if (l.burpStatus && l.burpStatus !== 'N/A') parts.push(l.burpStatus);
           if (l.medsTemp) parts.push(l.medsTemp);
 
+          var item = document.createElement('div');
+          item.className = 'entry-item';
           var badgeClass = l.activityType === 'Diaper Change' ? 'badge amber' : (l.activityType === 'Sleep' ? 'badge indigo' : 'badge');
-          html += '<div class="entry-item">' +
-            '<div class="entry-main">' +
-              '<div class="entry-badges">' +
-                '<span class="' + badgeClass + '">' + esc(l.activityType) + '</span>' +
-                '<span class="entry-time">' + esc(l.date) + ' · ' + esc(l.startTime) + '–' + esc(l.endTime) + (dur ? ' (' + dur + 'm)' : '') + '</span>' +
-              '</div>' +
-              '<div class="entry-detail">' + esc(parts.join(' · ') || 'Logged') + '</div>' +
-              (l.notes ? '<div class="entry-note">' + esc(l.notes) + '</div>' : '') +
+          item.innerHTML = '<div class="entry-main">' +
+            '<div class="entry-badges">' +
+              '<span class="' + badgeClass + '">' + esc(l.activityType) + '</span>' +
+              '<span class="entry-time">' + esc(l.date) + ' · ' + esc(l.startTime) + '–' + esc(l.endTime) + (dur ? ' (' + dur + 'm)' : '') + '</span>' +
             '</div>' +
-            '<button type="button" class="icon-btn" data-action="delete-log" data-id="' + esc(l.id) + '" aria-label="Delete entry">✕</button>' +
+            '<div class="entry-detail">' + esc(parts.join(' · ') || 'Logged') + '</div>' +
+            (l.notes ? '<div class="entry-note">' + esc(l.notes) + '</div>' : '') +
           '</div>';
+          item.appendChild(makeDeleteBtn('delete-log', l.id));
+          list.appendChild(item);
         });
-        list.innerHTML = html;
       }
 
       function renderSleep() {
@@ -1288,152 +1361,121 @@
         el('kpiAvgNight').textContent = (nightCount ? Math.round(nightSum / nightCount) : 0) + 'm';
 
         var list = el('sleepList');
+        list.textContent = '';
         if (!state.sleeps.length) {
           list.innerHTML = '<div class="empty-state">No sleep entries yet.</div>';
           return;
         }
-        var sorted = state.sleeps.slice().sort(function (a, b) {
+        state.sleeps.slice().sort(function (a, b) {
           return String(b.date + ' ' + b.startTime).localeCompare(String(a.date + ' ' + a.startTime));
-        });
-        var html = '';
-        sorted.forEach(function (s) {
+        }).forEach(function (s) {
           var m = calcDurationMins(s.startTime, s.endTime);
-          html += '<div class="entry-item">' +
-            '<div class="entry-main">' +
-              '<div class="entry-badges">' +
-                '<span class="badge indigo">' + esc(s.type) + '</span>' +
-                '<span class="entry-time">' + esc(s.date) + ' · ' + esc(s.startTime) + '–' + esc(s.endTime) + ' (' + m + 'm / ' + (m / 60).toFixed(1) + 'h)</span>' +
-              '</div>' +
-              '<div class="entry-detail">' + esc(s.location) + (s.aid ? ' · ' + esc(s.aid) : '') + (s.mood ? ' · Wake: ' + esc(s.mood) : '') + '</div>' +
-              (s.notes ? '<div class="entry-note">' + esc(s.notes) + '</div>' : '') +
+          var item = document.createElement('div');
+          item.className = 'entry-item';
+          item.innerHTML = '<div class="entry-main">' +
+            '<div class="entry-badges">' +
+              '<span class="badge indigo">' + esc(s.type) + '</span>' +
+              '<span class="entry-time">' + esc(s.date) + ' · ' + esc(s.startTime) + '–' + esc(s.endTime) + ' (' + m + 'm / ' + (m / 60).toFixed(1) + 'h)</span>' +
             '</div>' +
-            '<button type="button" class="icon-btn" data-action="delete-sleep" data-id="' + esc(s.id) + '" aria-label="Delete sleep">✕</button>' +
+            '<div class="entry-detail">' + esc(s.location) + (s.aid ? ' · ' + esc(s.aid) : '') + (s.mood ? ' · ' + esc(s.mood) : '') + '</div>' +
+            (s.notes ? '<div class="entry-note">' + esc(s.notes) + '</div>' : '') +
           '</div>';
+          item.appendChild(makeDeleteBtn('delete-sleep', s.id));
+          list.appendChild(item);
         });
-        list.innerHTML = html;
       }
 
       function renderGrowth() {
-        var sorted = state.growths.slice().sort(function (a, b) {
-          return String(a.date).localeCompare(String(b.date));
-        });
-
-        // Inline SVG Line Chart
+        var sorted = state.growths.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
         var wrap = el('weightChartWrap');
         if (!sorted.length) {
-          wrap.innerHTML = '<div class="muted" style="text-align:center;padding:16px;">Add measurements to plot weight trend.</div>';
+          wrap.innerHTML = '<div class="muted" style="text-align:center;padding:12px;">Add measurements to plot weight trend.</div>';
         } else {
-          var w = 540, h = 190, pad = 38;
+          var w = 540, h = 175, pad = 34;
           var vals = sorted.map(function (g) { return Number(g.weightKg) || 0; });
           var minV = Math.min.apply(null, vals) - 0.15;
           var maxV = Math.max.apply(null, vals) + 0.15;
           var range = maxV - minV || 1;
-          var pts = [];
-          var dots = '';
+          var pts = [], dots = '';
           sorted.forEach(function (g, i) {
             var x = sorted.length === 1 ? w / 2 : pad + (i / (sorted.length - 1)) * (w - pad * 2);
             var y = h - pad - ((Number(g.weightKg) - minV) / range) * (h - pad * 2);
             pts.push(x.toFixed(1) + ',' + y.toFixed(1));
-            dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#4f7761" />';
-            dots += '<text x="' + x.toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#4f7761">' + esc(g.weightKg) + 'kg</text>';
-            dots += '<text x="' + x.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10" fill="#8b9bb0">' + esc(String(g.date).slice(5)) + '</text>';
+            dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="#4f7761" />';
+            dots += '<text x="' + x.toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f7761">' + esc(g.weightKg) + '</text>';
+            dots += '<text x="' + x.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="9.5" fill="#8b9bb0">' + esc(String(g.date).slice(5)) + '</text>';
           });
           wrap.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;">' +
-            '<polyline fill="none" stroke="#4f7761" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '" />' +
+            '<polyline fill="none" stroke="#4f7761" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '" />' +
             dots + '</svg>';
         }
 
         var list = el('growthList');
+        list.textContent = '';
         if (!sorted.length) {
           list.innerHTML = '<div class="empty-state">No growth measurements yet.</div>';
           return;
         }
-        var html = '';
         for (var i = sorted.length - 1; i >= 0; i--) {
-          var g = sorted[i];
-          var prev = i > 0 ? sorted[i - 1] : null;
+          var g = sorted[i], prev = i > 0 ? sorted[i - 1] : null;
           var wDiff = prev ? Math.round((Number(g.weightKg) - Number(prev.weightKg)) * 1000) : null;
-          var hDiff = (prev && g.heightCm && prev.heightCm) ? (Number(g.heightCm) - Number(prev.heightCm)).toFixed(1) : null;
-          var cDiff = (prev && g.headCm && prev.headCm) ? (Number(g.headCm) - Number(prev.headCm)).toFixed(1) : null;
-
-          html += '<div class="entry-item">' +
-            '<div class="entry-main">' +
-              '<div class="entry-badges">' +
-                '<span class="badge">' + esc(g.weightKg) + ' kg</span>' +
-                (wDiff !== null ? '<span class="badge success">' + (wDiff >= 0 ? '+' : '') + wDiff + ' g</span>' : '') +
-                '<span class="entry-time">' + esc(g.date) + ' · ' + esc(g.age) + ' · ' + esc(g.location) + '</span>' +
-              '</div>' +
-              '<div class="entry-detail">' +
-                (g.heightCm ? 'Height: ' + esc(g.heightCm) + ' cm' + (hDiff !== null ? ' (' + (Number(hDiff) >= 0 ? '+' : '') + hDiff + ' cm)' : '') : '') +
-                (g.headCm ? (g.heightCm ? ' · ' : '') + 'Head: ' + esc(g.headCm) + ' cm' + (cDiff !== null ? ' (' + (Number(cDiff) >= 0 ? '+' : '') + cDiff + ' cm)' : '') : '') +
-              '</div>' +
-              (g.notes ? '<div class="entry-note">' + esc(g.notes) + '</div>' : '') +
+          var item = document.createElement('div');
+          item.className = 'entry-item';
+          item.innerHTML = '<div class="entry-main">' +
+            '<div class="entry-badges">' +
+              '<span class="badge">' + esc(g.weightKg) + ' kg</span>' +
+              (wDiff !== null ? '<span class="badge success">' + (wDiff >= 0 ? '+' : '') + wDiff + ' g</span>' : '') +
+              '<span class="entry-time">' + esc(g.date) + ' · ' + esc(g.age) + ' · ' + esc(g.location) + '</span>' +
             '</div>' +
-            '<button type="button" class="icon-btn" data-action="delete-growth" data-id="' + esc(g.id) + '" aria-label="Delete growth">✕</button>' +
+            '<div class="entry-detail">' +
+              (g.heightCm ? 'Height: ' + esc(g.heightCm) + ' cm' : '') +
+              (g.headCm ? (g.heightCm ? ' · ' : '') + 'Head: ' + esc(g.headCm) + ' cm' : '') +
+            '</div>' +
+            (g.notes ? '<div class="entry-note">' + esc(g.notes) + '</div>' : '') +
           '</div>';
+          item.appendChild(makeDeleteBtn('delete-growth', g.id));
+          list.appendChild(item);
         }
-        list.innerHTML = html;
       }
 
       function renderSummary() {
         var dateMap = {};
         state.logs.forEach(function (l) {
           if (!l.date) return;
-          if (!dateMap[l.date]) {
-            dateMap[l.date] = { date: l.date, feeds: 0, breast: 0, formExp: 0, vol: 0, mins: 0, wet: 0, poop: 0, diapers: 0 };
-          }
-          var row = dateMap[l.date];
+          if (!dateMap[l.date]) dateMap[l.date] = { date: l.date, feeds: 0, breast: 0, form: 0, vol: 0, mins: 0, wet: 0, poop: 0, diapers: 0 };
+          var r = dateMap[l.date];
           if (l.activityType === 'Feed' || l.activityType === 'Both') {
-            row.feeds++;
-            if (l.feedType === 'Breastfed') row.breast++;
-            else row.formExp++;
-            row.vol += Number(l.volumeMl) || 0;
-            row.mins += calcDurationMins(l.startTime, l.endTime);
+            r.feeds++;
+            if (l.feedType === 'Breastfed') r.breast++; else r.form++;
+            r.vol += Number(l.volumeMl) || 0;
+            r.mins += calcDurationMins(l.startTime, l.endTime);
           }
           if (l.activityType === 'Diaper Change' || l.activityType === 'Both') {
-            row.diapers++;
-            if (l.diaperType === 'Wet' || l.diaperType === 'Both') row.wet++;
-            if (l.diaperType === 'Poop' || l.diaperType === 'Both') row.poop++;
+            r.diapers++;
+            if (l.diaperType === 'Wet' || l.diaperType === 'Both') r.wet++;
+            if (l.diaperType === 'Poop' || l.diaperType === 'Both') r.poop++;
           }
         });
         var rows = Object.keys(dateMap).sort().reverse().slice(0, 14).map(function (k) { return dateMap[k]; });
-
         var tbody = el('summaryTableBody');
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:16px;">No logged data yet.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:14px;">No logged data yet.</td></tr>';
         } else {
-          var html = '';
-          rows.forEach(function (r) {
-            html += '<tr>' +
-              '<td>' + esc(r.date) + '</td>' +
-              '<td><strong>' + r.feeds + '</strong></td>' +
-              '<td>' + r.breast + '</td>' +
-              '<td>' + r.formExp + '</td>' +
-              '<td>' + r.vol + '</td>' +
-              '<td>' + r.mins + '</td>' +
-              '<td>' + r.wet + '</td>' +
-              '<td>' + r.poop + '</td>' +
-              '<td><strong>' + r.diapers + '</strong></td>' +
-            '</tr>';
-          });
-          tbody.innerHTML = html;
+          tbody.innerHTML = rows.map(function (r) {
+            return '<tr><td>' + esc(r.date.slice(5)) + '</td><td><strong>' + r.feeds + '</strong></td><td>' + r.breast + '</td><td>' + r.form + '</td><td>' + r.vol + '</td><td>' + r.mins + '</td><td>' + r.wet + '</td><td>' + r.poop + '</td><td><strong>' + r.diapers + '</strong></td></tr>';
+          }).join('');
         }
 
-        // Inline SVG Bar Chart (last 7 logged days)
         var chartRows = rows.slice(0, 7).reverse();
         var wrap = el('feedsDiapersChartWrap');
         if (!chartRows.length) {
-          wrap.innerHTML = '<div class="muted" style="text-align:center;padding:16px;">No data to chart yet.</div>';
+          wrap.innerHTML = '<div class="muted" style="text-align:center;padding:12px;">No chart data yet.</div>';
           return;
         }
-        var w = 520, h = 185, padL = 24, padB = 30, padT = 14;
-        var maxVal = 4;
-        chartRows.forEach(function (r) {
-          if (r.feeds > maxVal) maxVal = r.feeds;
-          if (r.diapers > maxVal) maxVal = r.diapers;
-        });
-        var gw = (w - padL - 12) / chartRows.length;
-        var bw = Math.min(20, gw * 0.34);
+        var w = 520, h = 170, padL = 16, padB = 28, padT = 12, maxVal = 4;
+        chartRows.forEach(function (r) { if (r.feeds > maxVal) maxVal = r.feeds; if (r.diapers > maxVal) maxVal = r.diapers; });
+        var gw = (w - padL - 8) / chartRows.length;
+        var bw = Math.min(18, gw * 0.34);
         var bars = '';
         chartRows.forEach(function (r, i) {
           var x = padL + i * gw + gw * 0.16;
@@ -1441,7 +1483,7 @@
           var dh = ((h - padB - padT) * r.diapers) / maxVal;
           bars += '<rect x="' + x.toFixed(1) + '" y="' + (h - padB - fh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + fh.toFixed(1) + '" rx="4" fill="#4f7761" />';
           bars += '<rect x="' + (x + bw + 4).toFixed(1) + '" y="' + (h - padB - dh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + dh.toFixed(1) + '" rx="4" fill="#d97706" />';
-          bars += '<text x="' + (x + bw + 2).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10" fill="#8b9bb0">' + esc(r.date.slice(5)) + '</text>';
+          bars += '<text x="' + (x + bw + 2).toFixed(1) + '" y="' + (h - 9) + '" text-anchor="middle" font-size="9.5" fill="#8b9bb0">' + esc(r.date.slice(5)) + '</text>';
         });
         wrap.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;">' + bars + '</svg>';
       }
@@ -1449,7 +1491,7 @@
       function renderBabyInfo() {
         var b = state.babyInfo;
         el('headerBabyName').textContent = b.name || 'LittleNest';
-        el('headerSubtitle').textContent = 'DOB: ' + (b.dob || '—') + ' · Current: ' + (b.currentWeight || '—');
+        el('headerSubtitle').textContent = 'DOB: ' + (b.dob || '—') + ' · ' + (b.currentWeight || '—');
         el('infoName').value = b.name || '';
         el('infoDob').value = b.dob || '';
         el('infoBirthWeight').value = b.birthWeight || '';
@@ -1460,328 +1502,129 @@
 
       function updateSyncUI() {
         var s = state.sync || { url: '', status: 'local', lastSynced: null, lastError: '' };
-        var dot = el('headerSyncDot');
-        var text = el('headerSyncText');
-        var badge = el('syncBadge');
-        var errBox = el('syncErrorBox');
-        var lastEl = el('lastSyncedText');
-        var input = el('sheetUrlInput');
-
+        var dot = el('headerSyncDot'), text = el('headerSyncText'), badge = el('syncBadge'), errBox = el('syncErrorBox'), lastEl = el('lastSyncedText'), input = el('sheetUrlInput');
         if (input && document.activeElement !== input) input.value = s.url || '';
-
-        var label = 'Local Only';
-        var shortLabel = 'Local';
-        var badgeClass = 'badge';
-        var dotClass = 'dot';
-
-        if (s.status === 'connected') {
-          label = 'Connected'; shortLabel = 'Synced'; badgeClass = 'badge success'; dotClass = 'dot connected';
-        } else if (s.status === 'syncing') {
-          label = 'Syncing...'; shortLabel = 'Syncing'; badgeClass = 'badge amber'; dotClass = 'dot syncing';
-        } else if (s.status === 'error') {
-          label = 'Error'; shortLabel = 'Error'; badgeClass = 'badge danger'; dotClass = 'dot error';
-        }
-
-        if (dot) dot.className = dotClass;
-        if (text) text.textContent = shortLabel;
-        if (badge) { badge.textContent = label; badge.className = badgeClass; }
-        if (errBox) {
-          if (s.status === 'error' && s.lastError) {
-            errBox.textContent = s.lastError;
-            errBox.classList.add('show');
-          } else {
-            errBox.classList.remove('show');
-          }
-        }
-        if (lastEl) {
-          lastEl.textContent = s.lastSynced ? 'Last synced: ' + new Date(s.lastSynced).toLocaleString() : 'Last synced: Never';
-        }
+        var label = 'Local Only', shortLabel = 'Local', badgeClass = 'badge', dotClass = 'dot';
+        if (s.status === 'connected') { label = 'Connected'; shortLabel = 'Synced'; badgeClass = 'badge success'; dotClass = 'dot connected'; }
+        else if (s.status === 'syncing') { label = 'Syncing...'; shortLabel = 'Syncing'; badgeClass = 'badge amber'; dotClass = 'dot syncing'; }
+        else if (s.status === 'error') { label = 'Error'; shortLabel = 'Error'; badgeClass = 'badge danger'; dotClass = 'dot error'; }
+        dot.className = dotClass;
+        text.textContent = shortLabel;
+        badge.textContent = label;
+        badge.className = badgeClass;
+        if (s.status === 'error' && s.lastError) { errBox.textContent = s.lastError; errBox.classList.add('show'); }
+        else { errBox.classList.remove('show'); }
+        lastEl.textContent = s.lastSynced ? 'Last synced: ' + new Date(s.lastSynced).toLocaleString() : 'Last synced: Never';
       }
 
       function pushToSheet(tabName, rowArray) {
         var url = (state.sync && state.sync.url || '').trim();
         if (!url) return;
-        state.sync.status = 'syncing';
-        state.sync.lastError = '';
-        updateSyncUI();
-
-        fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ tab: tabName, row: rowArray })
-        })
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            if (!data || data.ok === false) throw new Error((data && data.error) || 'Write failed');
-            state.sync.status = 'connected';
-            state.sync.lastSynced = Date.now();
-            saveState();
-            updateSyncUI();
+        state.sync.status = 'syncing'; state.sync.lastError = ''; updateSyncUI();
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tab: tabName, row: rowArray }) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || d.ok === false) throw new Error((d && d.error) || 'Write failed');
+            state.sync.status = 'connected'; state.sync.lastSynced = Date.now(); saveState(); updateSyncUI();
           })
           .catch(function (err) {
-            state.sync.status = 'error';
-            state.sync.lastError = err.message || 'Could not push to Google Sheet';
-            saveState();
-            updateSyncUI();
+            state.sync.status = 'error'; state.sync.lastError = err.message || 'Sync error'; saveState(); updateSyncUI();
             showToast('Saved locally (sync failed)', true);
           });
       }
 
       function pullFromSheet(notify) {
         var url = (state.sync && state.sync.url || '').trim();
-        if (!url) {
-          if (notify) showToast('Paste your Apps Script URL first', true);
-          return;
-        }
-        state.sync.status = 'syncing';
-        state.sync.lastError = '';
-        updateSyncUI();
-
+        if (!url) { if (notify) showToast('Paste your Web App URL first', true); return; }
+        state.sync.status = 'syncing'; state.sync.lastError = ''; updateSyncUI();
         var sep = url.indexOf('?') === -1 ? '?' : '&';
         fetch(url + sep + 'action=all', { method: 'GET' })
-          .then(function (res) { return res.json(); })
+          .then(function (r) { return r.json(); })
           .then(function (json) {
-            if (!json || !json.ok || !json.data) throw new Error((json && json.error) || 'Invalid response');
+            if (!json || !json.ok || !json.data) throw new Error('Invalid response');
             var d = json.data;
             if (Array.isArray(d.dailyLog) && d.dailyLog.length) {
               state.logs = d.dailyLog.map(function (r, i) {
-                return {
-                  id: 'sh-log-' + i,
-                  date: normalizeDate(r[0]),
-                  activityType: r[1] || 'Feed',
-                  startTime: normalizeTime(r[2]),
-                  endTime: normalizeTime(r[3]),
-                  feedType: r[5] || 'Breastfed',
-                  side: r[6] || 'N/A',
-                  volumeMl: (r[7] !== '' && r[7] != null) ? Number(r[7]) : '',
-                  diaperType: r[8] || 'Dry',
-                  poopColor: r[9] || '',
-                  burpStatus: r[10] || 'N/A',
-                  medsTemp: r[11] || '',
-                  notes: r[12] || ''
-                };
+                return { id: 'sh-l-' + i, date: normalizeDate(r[0]), activityType: r[1] || 'Feed', startTime: normalizeTime(r[2]), endTime: normalizeTime(r[3]), feedType: r[5] || 'Breastfed', side: r[6] || 'N/A', volumeMl: r[7] !== '' && r[7] != null ? Number(r[7]) : '', diaperType: r[8] || 'Dry', poopColor: r[9] || '', burpStatus: r[10] || 'N/A', medsTemp: r[11] || '', notes: r[12] || '' };
               });
             }
             if (Array.isArray(d.sleepTracker) && d.sleepTracker.length) {
               state.sleeps = d.sleepTracker.map(function (r, i) {
-                return {
-                  id: 'sh-sleep-' + i,
-                  date: normalizeDate(r[0]),
-                  type: r[1] || 'Nap',
-                  startTime: normalizeTime(r[2]),
-                  endTime: normalizeTime(r[3]),
-                  location: r[6] || 'Crib',
-                  aid: r[7] || '',
-                  mood: r[8] || '',
-                  notes: r[9] || ''
-                };
+                return { id: 'sh-s-' + i, date: normalizeDate(r[0]), type: r[1] || 'Nap', startTime: normalizeTime(r[2]), endTime: normalizeTime(r[3]), location: r[6] || 'Crib', aid: r[7] || '', mood: r[8] || '', notes: r[9] || '' };
               });
             }
             if (Array.isArray(d.growthTracker) && d.growthTracker.length) {
               state.growths = d.growthTracker.map(function (r, i) {
-                return {
-                  id: 'sh-growth-' + i,
-                  date: normalizeDate(r[0]),
-                  age: r[1] || '',
-                  weightKg: Number(r[2]) || 0,
-                  heightCm: (r[4] !== '' && r[4] != null) ? Number(r[4]) : '',
-                  headCm: (r[6] !== '' && r[6] != null) ? Number(r[6]) : '',
-                  location: r[8] || 'Home',
-                  notes: r[9] || ''
-                };
+                return { id: 'sh-g-' + i, date: normalizeDate(r[0]), age: r[1] || '', weightKg: Number(r[2]) || 0, heightCm: r[4] !== '' && r[4] != null ? Number(r[4]) : '', headCm: r[6] !== '' && r[6] != null ? Number(r[6]) : '', location: r[8] || 'Home', notes: r[9] || '' };
               });
             }
-            state.sync.status = 'connected';
-            state.sync.lastSynced = Date.now();
-            saveState();
-            updateSyncUI();
-            renderToday();
-            renderSleep();
-            renderGrowth();
-            renderSummary();
+            state.sync.status = 'connected'; state.sync.lastSynced = Date.now(); saveState(); updateSyncUI();
+            renderToday(); renderSummary(); renderSleep(); renderGrowth();
             if (notify) showToast('Synced with Google Sheet');
           })
           .catch(function (err) {
-            state.sync.status = 'error';
-            state.sync.lastError = err.message || 'Could not reach Apps Script URL';
-            saveState();
-            updateSyncUI();
-            if (notify) showToast('Sync failed — check URL', true);
+            state.sync.status = 'error'; state.sync.lastError = err.message || 'Pull failed'; saveState(); updateSyncUI();
+            if (notify) showToast('Sync failed', true);
           });
       }
 
-      // Single bulletproof event delegation handler on document
       document.addEventListener('click', function (e) {
         var target = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
         if (!target) return;
         var action = target.getAttribute('data-action');
-
-        if (action === 'toggle-night') {
-          state.nightMode = !state.nightMode;
-          saveState();
-          applyNightMode();
-        } else if (action === 'switch-tab') {
-          switchTab(target.getAttribute('data-tab'));
-        } else if (action === 'header-sync') {
-          if (state.sync && state.sync.url) pullFromSheet(true);
-          else { switchTab('baby'); showToast('Paste your Apps Script URL first'); }
-        } else if (action === 'set-activity') {
-          formActivity = target.getAttribute('data-value');
-          syncChoiceButtons();
-        } else if (action === 'set-side') {
-          formSide = target.getAttribute('data-value');
-          syncChoiceButtons();
-        } else if (action === 'set-diaper') {
-          formDiaper = target.getAttribute('data-value');
-          syncChoiceButtons();
-        } else if (action === 'save-log') {
-          var entry = {
-            id: 'log-' + Date.now(),
-            date: el('logDate').value || todayStr(),
-            activityType: formActivity,
-            startTime: el('logStart').value || nowTimeStr(),
-            endTime: el('logEnd').value || nowTimeStr(),
-            feedType: el('feedType').value,
-            side: (formActivity === 'Feed' || formActivity === 'Both') ? formSide : 'N/A',
-            volumeMl: el('feedVolume').value ? Number(el('feedVolume').value) : '',
-            diaperType: (formActivity === 'Diaper Change' || formActivity === 'Both') ? formDiaper : 'Dry',
-            poopColor: el('poopColor').value.trim(),
-            burpStatus: el('burpStatus').value,
-            medsTemp: el('medsTemp').value.trim(),
-            notes: el('logNotes').value.trim()
-          };
-          state.logs.unshift(entry);
-          saveState();
-          el('feedVolume').value = '';
-          el('poopColor').value = '';
-          el('medsTemp').value = '';
-          el('logNotes').value = '';
-          renderToday();
-          showToast(entry.activityType + ' saved');
-          if (state.sync && state.sync.url) {
-            pushToSheet('Daily Log', [
-              entry.date, entry.activityType, entry.startTime, entry.endTime, '',
-              entry.feedType, entry.side, entry.volumeMl, entry.diaperType,
-              entry.poopColor, entry.burpStatus, entry.medsTemp, entry.notes
-            ]);
-          }
-        } else if (action === 'delete-log') {
-          var lid = target.getAttribute('data-id');
-          state.logs = state.logs.filter(function (x) { return x.id !== lid; });
-          saveState();
-          renderToday();
-          showToast('Entry deleted');
-        } else if (action === 'save-sleep') {
-          var se = {
-            id: 'sleep-' + Date.now(),
-            date: el('sleepDate').value || todayStr(),
-            type: el('sleepType').value,
-            startTime: el('sleepStart').value || nowTimeStr(),
-            endTime: el('sleepEnd').value || nowTimeStr(),
-            location: el('sleepLocation').value,
-            aid: el('sleepAid').value.trim(),
-            mood: el('sleepMood').value.trim(),
-            notes: el('sleepNotes').value.trim()
-          };
-          state.sleeps.unshift(se);
-          saveState();
-          el('sleepAid').value = '';
-          el('sleepMood').value = '';
-          el('sleepNotes').value = '';
-          renderSleep();
-          showToast('Sleep entry saved');
-          if (state.sync && state.sync.url) {
-            pushToSheet('Sleep Tracker', [
-              se.date, se.type, se.startTime, se.endTime, '', '',
-              se.location, se.aid, se.mood, se.notes
-            ]);
-          }
-        } else if (action === 'delete-sleep') {
-          var sid = target.getAttribute('data-id');
-          state.sleeps = state.sleeps.filter(function (x) { return x.id !== sid; });
-          saveState();
-          renderSleep();
-          showToast('Sleep entry deleted');
-        } else if (action === 'save-growth') {
+        if (action === 'toggle-night') { state.nightMode = !state.nightMode; saveState(); applyNightMode(); }
+        else if (action === 'switch-tab') { switchTab(target.getAttribute('data-tab')); }
+        else if (action === 'header-sync') { if (state.sync && state.sync.url) pullFromSheet(true); else { switchTab('baby'); showToast('Paste your Apps Script URL first'); } }
+        else if (action === 'set-activity') { formActivity = target.getAttribute('data-value'); syncChoiceButtons(); }
+        else if (action === 'set-side') { formSide = target.getAttribute('data-value'); syncChoiceButtons(); }
+        else if (action === 'set-diaper') { formDiaper = target.getAttribute('data-value'); syncChoiceButtons(); }
+        else if (action === 'save-log') {
+          var entry = { id: 'log-' + Date.now(), date: el('logDate').value || todayStr(), activityType: formActivity, startTime: el('logStart').value || nowTimeStr(), endTime: el('logEnd').value || nowTimeStr(), feedType: el('feedType').value, side: (formActivity === 'Feed' || formActivity === 'Both') ? formSide : 'N/A', volumeMl: el('feedVolume').value ? Number(el('feedVolume').value) : '', diaperType: (formActivity === 'Diaper Change' || formActivity === 'Both') ? formDiaper : 'Dry', poopColor: el('poopColor').value.trim(), burpStatus: el('burpStatus').value, medsTemp: el('medsTemp').value.trim(), notes: el('logNotes').value.trim() };
+          state.logs.unshift(entry); saveState();
+          el('feedVolume').value = ''; el('poopColor').value = ''; el('medsTemp').value = ''; el('logNotes').value = '';
+          renderToday(); showToast(entry.activityType + ' saved');
+          if (state.sync && state.sync.url) pushToSheet('Daily Log', [entry.date, entry.activityType, entry.startTime, entry.endTime, '', entry.feedType, entry.side, entry.volumeMl, entry.diaperType, entry.poopColor, entry.burpStatus, entry.medsTemp, entry.notes]);
+        } else if (action === 'delete-log') { state.logs = state.logs.filter(function (x) { return x.id !== target.getAttribute('data-id'); }); saveState(); renderToday(); showToast('Deleted'); }
+        else if (action === 'save-sleep') {
+          var se = { id: 'sleep-' + Date.now(), date: el('sleepDate').value || todayStr(), type: el('sleepType').value, startTime: el('sleepStart').value || nowTimeStr(), endTime: el('sleepEnd').value || nowTimeStr(), location: el('sleepLocation').value, aid: el('sleepAid').value.trim(), mood: el('sleepMood').value.trim(), notes: el('sleepNotes').value.trim() };
+          state.sleeps.unshift(se); saveState();
+          el('sleepAid').value = ''; el('sleepMood').value = ''; el('sleepNotes').value = '';
+          renderSleep(); showToast('Sleep saved');
+          if (state.sync && state.sync.url) pushToSheet('Sleep Tracker', [se.date, se.type, se.startTime, se.endTime, '', '', se.location, se.aid, se.mood, se.notes]);
+        } else if (action === 'delete-sleep') { state.sleeps = state.sleeps.filter(function (x) { return x.id !== target.getAttribute('data-id'); }); saveState(); renderSleep(); showToast('Deleted'); }
+        else if (action === 'save-growth') {
           var w = parseFloat(el('growthWeight').value);
           if (isNaN(w)) { showToast('Enter weight in kg', true); return; }
-          var ge = {
-            id: 'growth-' + Date.now(),
-            date: el('growthDate').value || todayStr(),
-            age: el('growthAge').value.trim() || '-',
-            weightKg: w,
-            heightCm: el('growthHeight').value ? parseFloat(el('growthHeight').value) : '',
-            headCm: el('growthHead').value ? parseFloat(el('growthHead').value) : '',
-            location: el('growthLocation').value,
-            notes: el('growthNotes').value.trim()
-          };
-          state.growths.push(ge);
-          state.babyInfo.currentWeight = w.toFixed(2) + ' kg';
-          saveState();
-          el('growthWeight').value = '';
-          el('growthHeight').value = '';
-          el('growthHead').value = '';
-          el('growthNotes').value = '';
-          renderGrowth();
-          renderBabyInfo();
-          showToast('Measurement saved');
-          if (state.sync && state.sync.url) {
-            pushToSheet('Growth Tracker', [
-              ge.date, ge.age, ge.weightKg, '', ge.heightCm, '', ge.headCm, '', ge.location, ge.notes
-            ]);
-          }
-        } else if (action === 'delete-growth') {
-          var gid = target.getAttribute('data-id');
-          state.growths = state.growths.filter(function (x) { return x.id !== gid; });
-          saveState();
-          renderGrowth();
-          showToast('Measurement deleted');
-        } else if (action === 'save-info') {
-          state.babyInfo = {
-            name: el('infoName').value.trim() || 'Baby',
-            dob: el('infoDob').value,
-            birthWeight: el('infoBirthWeight').value.trim(),
-            currentWeight: el('infoCurrentWeight').value.trim(),
-            pediatrician: el('infoPed').value.trim()
-          };
-          saveState();
-          renderBabyInfo();
-          showToast('Baby info saved');
+          var ge = { id: 'growth-' + Date.now(), date: el('growthDate').value || todayStr(), age: el('growthAge').value.trim() || '-', weightKg: w, heightCm: el('growthHeight').value ? parseFloat(el('growthHeight').value) : '', headCm: el('growthHead').value ? parseFloat(el('growthHead').value) : '', location: el('growthLocation').value, notes: el('growthNotes').value.trim() };
+          state.growths.push(ge); state.babyInfo.currentWeight = w.toFixed(2) + ' kg'; saveState();
+          el('growthWeight').value = ''; el('growthHeight').value = ''; el('growthHead').value = ''; el('growthNotes').value = '';
+          renderGrowth(); renderBabyInfo(); showToast('Measurement saved');
+          if (state.sync && state.sync.url) pushToSheet('Growth Tracker', [ge.date, ge.age, ge.weightKg, '', ge.heightCm, '', ge.headCm, '', ge.location, ge.notes]);
+        } else if (action === 'delete-growth') { state.growths = state.growths.filter(function (x) { return x.id !== target.getAttribute('data-id'); }); saveState(); renderGrowth(); showToast('Deleted'); }
+        else if (action === 'save-info') {
+          state.babyInfo = { name: el('infoName').value.trim() || 'Baby', dob: el('infoDob').value, birthWeight: el('infoBirthWeight').value.trim(), currentWeight: el('infoCurrentWeight').value.trim(), pediatrician: el('infoPed').value.trim() };
+          saveState(); renderBabyInfo(); showToast('Baby info saved');
         } else if (action === 'save-sync') {
           var url = el('sheetUrlInput').value.trim();
           if (!url) { showToast('Paste your Web App URL first', true); return; }
-          state.sync.url = url;
-          saveState();
-          pullFromSheet(true);
-        } else if (action === 'pull-sheet') {
-          pullFromSheet(true);
-        } else if (action === 'disconnect-sheet') {
-          state.sync = { url: '', status: 'local', lastSynced: null, lastError: '' };
-          saveState();
-          updateSyncUI();
-          showToast('Disconnected from Google Sheet');
-        } else if (action === 'export-json') {
+          state.sync.url = url; saveState(); pullFromSheet(true);
+        } else if (action === 'pull-sheet') { pullFromSheet(true); }
+        else if (action === 'disconnect-sheet') { state.sync = { url: '', status: 'local', lastSynced: null, lastError: '' }; saveState(); updateSyncUI(); showToast('Disconnected'); }
+        else if (action === 'export-json') {
           var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
           var dl = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = dl;
-          a.download = 'littlenest-backup-' + todayStr() + '.json';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(dl);
-          showToast('JSON backup exported');
+          var a = document.createElement('a'); a.href = dl; a.download = 'littlenest-' + todayStr() + '.json';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(dl);
+          showToast('Backup exported');
         }
       });
 
       document.addEventListener('change', function (e) {
         var t = e.target;
         if (!t) return;
-        if (t.id === 'logFilterDate' || t.id === 'logDate') {
-          renderToday();
-        } else if (t.id === 'logStart' || t.id === 'logEnd' || t.id === 'sleepStart' || t.id === 'sleepEnd') {
-          updateDurationPreviews();
-        } else if (t.id === 'importJsonInput') {
+        if (t.id === 'logFilterDate' || t.id === 'logDate') renderToday();
+        else if (t.id === 'logStart' || t.id === 'logEnd' || t.id === 'sleepStart' || t.id === 'sleepEnd') updateDurationPreviews();
+        else if (t.id === 'importJsonInput') {
           var file = t.files && t.files[0];
           if (!file) return;
           var reader = new FileReader();
@@ -1790,43 +1633,29 @@
               var imported = JSON.parse(String(reader.result || '{}'));
               if (!Array.isArray(imported.logs)) throw new Error('Invalid');
               state = Object.assign(defaultState(), imported);
-              saveState();
-              initApp();
-              showToast('Backup imported');
-            } catch (err) {
-              showToast('Invalid JSON backup file', true);
-            }
+              saveState(); initApp(); showToast('Backup imported');
+            } catch (err) { showToast('Invalid JSON file', true); }
           };
           reader.readAsText(file);
         }
       });
 
       function initApp() {
-        var t = todayStr();
-        var n = nowTimeStr();
-        el('logDate').value = t;
-        el('logStart').value = n;
-        el('logEnd').value = n;
-        el('sleepDate').value = t;
-        el('sleepStart').value = n;
-        el('sleepEnd').value = n;
+        var t = todayStr(), n = nowTimeStr();
+        el('logDate').value = t; el('logStart').value = n; el('logEnd').value = n;
+        el('sleepDate').value = t; el('sleepStart').value = n; el('sleepEnd').value = n;
         el('growthDate').value = t;
-
+        mountNavIcons();
         applyNightMode();
         syncChoiceButtons();
         updateDurationPreviews();
         renderBabyInfo();
         switchTab(state.activeTab || 'today');
-        if (state.sync && state.sync.url) {
-          pullFromSheet(false);
-        }
+        if (state.sync && state.sync.url) pullFromSheet(false);
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
-      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+      else initApp();
     })();
   </script>
 </body>
